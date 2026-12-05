@@ -4,6 +4,24 @@
 
 rplot 不需要外部繪圖程式，SVG 完全由 Lean 產生。它依賴 `../rstat`，箱形圖使用 rstat 的 `quantile` 與 `median` 計算統計量。
 
+## GUI：用瀏覽器顯示
+
+`RPlot.Server` 提供等同 matplotlib `plt.show()` 的功能：`showPlots` 會在本機（127.0.0.1）啟動一個以 Lean 內建 `Std.Http` 實作的 HTTP 伺服器，把圖組成單頁 HTML，並自動開啟預設瀏覽器（macOS 用 `open`、Linux 用 `xdg-open`、Windows 用 `start`）；之後持續服務直到 Ctrl-C 結束。
+
+```lean
+import RPlot
+
+open RPlot
+
+def main : IO Unit := do
+  let p := plot #[1, 2, 3] #[2, 4, 6] "p" "範例"
+  showPlots #[p] 8080 "我的圖形"
+```
+
+```bash
+lake env lean --run examples/GuiDemo.lean   # 五張範例圖顯示在瀏覽器
+```
+
 ## 環境需求
 
 - Lean **4.36.0**（由 `lean-toolchain` 指定，elan 會自動安裝）。
@@ -18,9 +36,11 @@ rplot/
 ├── Plot/
 │   ├── Core.lean             # Prim、Plot 結構、刻度與資料範圍
 │   ├── Render.lean           # SVG 渲染、座標軸、寫檔
-│   └── Api.lean              # plot、lines、points、abline、hist、barplot、boxplot
+│   ├── Api.lean              # plot、lines、points、abline、hist、barplot、boxplot
+│   └── Server.lean           # showPlots：HTTP 伺服器 + 開瀏覽器（GUI）
 ├── examples/
-│   ├── Demo.lean             # 範例程式
+│   ├── Demo.lean             # 範例程式（寫出 SVG 檔）
+│   ├── GuiDemo.lean          # 範例程式（瀏覽器 GUI）
 │   └── *.svg                 # 範例輸出：scatter、line、hist、barplot、boxplot
 └── tests/
     ├── Check.lean            # 結構性測試
@@ -35,6 +55,7 @@ rplot/
 cd rplot
 lake build
 lake env lean --run examples/Demo.lean    # 在 examples/ 寫出 5 張 SVG
+lake env lean --run examples/GuiDemo.lean # 在瀏覽器顯示 5 張範例圖（Ctrl-C 結束）
 sh tests/run_check.sh                     # 執行結構性測試
 ```
 
