@@ -1,6 +1,6 @@
-import NumLean
+import Tensor
 
-open NumLean
+open Tensor
 
 def m : NDArray Int := (NDArray.ofList2D [[1, 2, 3], [4, 5, 6]]).toOption.get!
 

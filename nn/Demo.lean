@@ -1,6 +1,6 @@
-import NNLean
+import NN
 
-open NumLean NNLean
+open Tensor NN
 
 -- 1. 線性迴歸：y = 2x + 1
 def xs : NDArray Float := { shape := #[4, 1], data := #[0.0, 1.0, 2.0, 3.0] }

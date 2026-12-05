@@ -29,8 +29,8 @@ project/
 ├── tensor/                  # 陣列函式庫（nn 依賴它）
 │   ├── lakefile.lean
 │   ├── lean-toolchain
-│   ├── NumLean.lean
-│   ├── NumLean/
+│   ├── Tensor.lean
+│   ├── Tensor/
 │   │   ├── Core.lean         # NDArray 結構、索引、reshape、map
 │   │   ├── Ops.lean          # 廣播、逐元素運算、軸向歸約、統計
 │   │   └── Linalg.lean       # matmul、dot、transpose
@@ -38,8 +38,8 @@ project/
 └── nn/
     ├── lakefile.lean         # require tensor from "../tensor"
     ├── lean-toolchain
-    ├── NNLean.lean           # 根模組
-    ├── NNLean/
+    ├── NN.lean           # 根模組
+    ├── NN/
     │   ├── Autograd.lean     # 計算圖、可微分運算、backward（含 gather）
     │   ├── Functional.lean   # mseLoss、logSoftmax、softmax、交叉熵
     │   ├── Layers.lean       # Layer、Sequential、參數初始化

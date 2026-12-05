@@ -1,6 +1,6 @@
-import NNLean
+import NN
 
-open NumLean NNLean
+open Tensor NN
 
 def runOrFail {α : Type} (e : Except String α) : IO α :=
   match e with

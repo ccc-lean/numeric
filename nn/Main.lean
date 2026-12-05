@@ -1,6 +1,6 @@
-import NNLean
+import NN
 
-open NumLean NNLean
+open Tensor NN
 
 /-- 把 Except 的錯誤轉為 IO 例外。 -/
 def runOrFail {α : Type} (e : Except String α) : IO α :=
